@@ -2,7 +2,8 @@
 
 ## Objective
 
-Verify the OrangeHRM Open Source demo login screen's rendering, input behavior, validation, navigation, and basic usability. This plan is based on the observed elements in [PROJECT_INVENTORY.md](./PROJECT_INVENTORY.md).
+Verify the OrangeHRM Open Source demo login screen's rendering, input behavior, validation, navigation, and basic usability. This plan is based on the observed elements in [PROJECT_INVENTORY.md](./PROJECT_INVENTORY.md). 
+
 
 ## Scope
 
