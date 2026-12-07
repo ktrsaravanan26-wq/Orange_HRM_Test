@@ -7,7 +7,11 @@ async function openLoginPage(page: Page) {
   await page.goto(loginUrl);
 }
 
-test()
+
+test.beforeEach(async ({ page }) => {
+  await openLoginPage(page);
+}
+);
 
 test('LOGIN-001: login page loads', async ({ page }) => {
   await openLoginPage(page);
