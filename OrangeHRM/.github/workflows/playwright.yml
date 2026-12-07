@@ -1,0 +1,44 @@
+name: Playwright Tests
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+jobs:
+  test:
+    name: Playwright CI
+    timeout-minutes: 60
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+      - name: Run Playwright tests
+        id: playwright-tests
+        run: npx playwright test --reporter=list,html
+      - name: Add test status to job summary
+        if: always()
+        env:
+          TEST_OUTCOME: ${{ steps.playwright-tests.outcome }}
+        run: |
+          echo "## Playwright CI" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Test job outcome: **$TEST_OUTCOME**" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Workflow logs are available in this job's step logs." >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload Playwright report and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-ci-results
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: warn
+          retention-days: 30
